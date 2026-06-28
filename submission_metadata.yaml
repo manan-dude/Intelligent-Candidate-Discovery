@@ -1,0 +1,81 @@
+# Redrob Hackathon — Submission Metadata
+# Technical fields and declarations below are filled to match this codebase.
+# >>> Replace every value marked TODO with your real details before submitting. <<<
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "TODO-your-team-name"
+
+primary_contact:
+  name: "Manan Jain"                 # TODO confirm
+  email: "manan9950678721@gmail.com" # TODO confirm
+  phone: "TODO-+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Manan Jain"               # TODO confirm / add members
+    email: "manan9950678721@gmail.com"
+    role: "ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "TODO-https://github.com/USERNAME/REPO"
+sandbox_link: "TODO-https://huggingface.co/spaces/USERNAME/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./data/candidates.jsonl --out ./output/submission.csv"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Windows PC"                  # TODO refine (e.g. exact CPU)
+  cpu_cores: 8                                   # TODO set to your real core count
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows 11"
+  uses_gpu_for_inference: false                 # ranking is CPU-only
+  has_network_during_ranking: false             # HF offline mode; TF-IDF fallback if model uncached
+  pre_computation_required: false               # ranking loads the cached MiniLM model within budget
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration  (honest declaration is not penalized)
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude (Claude Code) for architecture discussion, code review, and
+  implementation assistance while building the two-stage ranker. All design
+  decisions, the JD signal model, and the scoring/penalty weights were
+  human-directed. No candidate data was sent to any hosted LLM, and the ranking
+  step itself makes no LLM/API calls.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Two-stage retrieve-then-rerank ranker built for the 5-min / 16GB / CPU / no-network
+  budget. Stage A: a cheap, recall-oriented lexical pass scores all 100K candidates on
+  JD-aligned signal groups and shortlists ~2,500 — avoiding embedding the full pool.
+  Stage B: embeds only the shortlist (MiniLM, offline; TF-IDF cosine fallback) and
+  combines six interpretable components — domain evidence (retrieval/ranking,
+  embeddings, vector DB, evaluation, NLP/IR, production), role relevance, semantic
+  similarity, experience fit, product-vs-services company signal, and behavioral
+  availability. Evidence in real role history is weighted far above the self-declared
+  skills array, defeating keyword-stuffer traps. Multiplicative penalties encode the
+  JD's explicit disqualifiers (consulting-only, pure-research, recent-LangChain-only,
+  CV/speech-without-NLP, non-engineering titles, behavioral no-shows). A dedicated
+  honeypot detector sinks internally-contradictory profiles. Each candidate gets
+  specific, fact-grounded reasoning. Runtime is well under 5 minutes on CPU.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true         # explicit impossible-profile detection in src/honeypot.py
+  reproduction_tested: true         # end-to-end pipeline verified on the sample set

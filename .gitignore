@@ -1,0 +1,34 @@
+# Large dataset — provided by the challenge, do NOT commit (GitHub blocks >100MB)
+data/candidates.jsonl
+*.jsonl
+*.jsonl.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Secrets / env
+.env
+*.env
+data/.env
+
+# Smoke-test / temp artifacts
+output/_smoke*
+output/logs/*.log
+
+# Nested clone of this same repo (created during setup)
+Intelligent-Candidate-Discovery/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
